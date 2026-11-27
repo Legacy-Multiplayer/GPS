@@ -160,6 +160,8 @@ These examples are for a test server; their commands are available to everyone.
 Use `/infernus` or `/nrg`, then `/autopilot`, and mark a destination on the map.
 You remain the driver. `/autostop` restores manual driving permissions.
 
+![Player autopilot example on an NRG-500](docs/images/autopilot.png)
+
 The example targets **80 km/h on clear straights**, with acceleration, braking
 for upcoming corners and destination stopping. It controls velocity and angular
 velocity, not native pad steering or driver-arm animation. It creates no NPC
@@ -170,6 +172,8 @@ driver and does not teleport or freeze the player.
 Use `/taxi` on foot near a road. A model **420** taxi approaches from a clear
 location at least **140 metres away**, preferring one hidden by scenery.
 The driver randomly uses skin **258, 259, 261 or 262**.
+
+![NPC taxi arriving for pickup](docs/images/taxi.png)
 
 Enter naturally as a passenger when it arrives, then mark your destination.
 There is no forced-boarding command. Map clicks received after booking can

@@ -19,7 +19,7 @@ def main():
     output.mkdir(exist_ok=True)
     archive = output / f"GPS-{args.tag}.zip"
     sources = [root / name for name in ("gps.lua", "README.md", "LICENSE")]
-    for folder in ("examples", "resources"):
+    for folder in ("examples", "resources", "docs/images"):
         sources.extend(
             path for path in (root / folder).rglob("*")
             if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"
