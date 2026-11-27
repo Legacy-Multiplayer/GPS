@@ -1,5 +1,5 @@
 -- Simulated-controller checks. Actual client movement remains a gameplay test.
-package.path = "./?.lua;" .. package.path
+package.path = "./includes/?.lua;./?.lua;" .. package.path
 
 local controlsList = {
     "CONTROL_MOVE_FORWARD", "CONTROL_MOVE_BACKWARD", "CONTROL_MOVE_LEFT",

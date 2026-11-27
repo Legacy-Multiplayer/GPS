@@ -1,6 +1,6 @@
 -- Run via tools/check_gps.py so malformed binary fixtures are generated with
 -- an independent Python CRC implementation. No Legacy runtime is needed.
-package.path = "./?.lua;" .. package.path
+package.path = "./includes/?.lua;./?.lua;" .. package.path
 
 local function forbidden()
     error("The GPS utility must not call entity, UI or timer functions")

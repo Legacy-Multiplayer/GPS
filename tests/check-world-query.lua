@@ -1,4 +1,4 @@
-package.path = "./?.lua;" .. package.path
+package.path = "./includes/?.lua;./?.lua;" .. package.path
 
 COLLISION_WORLD = 1
 local calls, currentHit, sharedHit, currentError, sharedError

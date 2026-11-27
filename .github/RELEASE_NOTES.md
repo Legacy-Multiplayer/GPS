@@ -1,9 +1,4 @@
-The include is now named **GPS.lua**.
+The utility files now live in `includes/` in the repository and release ZIP.
 
-```lua
-local GPS = require("GPS")
-```
-
-Update existing lowercase imports when upgrading. Examples, documentation and
-release packaging use the exact filename case, including on Linux. Routing
-behavior and the road data are unchanged.
+Copy that folder into your server. The capitalized `require` names stay unchanged.
+Examples, documentation, packaging and Linux checks use the new layout.

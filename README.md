@@ -24,7 +24,7 @@ must match on Linux.
 git clone https://github.com/Legacy-Multiplayer/GPS.git
 ```
 
-Copy `GPS.lua` to your server's `includes` directory and
+Copy `includes/GPS.lua` to your server's `includes` directory and
 `resources/routes.node` to its `resources` directory:
 
 ```text
@@ -149,7 +149,7 @@ behaviors belong to scripts consuming the route.
 
 To run the standalone Grove Street demonstration:
 
-1. Install `GPS.lua` and `routes.node` as above.
+1. Install `includes/GPS.lua` and `routes.node` as above.
 2. Copy `examples/main.lua` to `main/main.lua`.
 3. Copy the remaining `examples/*.lua` files to `main/examples/`.
 4. Load the essential Constants, Messaging, Player, Vehicle, World and NPC
@@ -223,7 +223,7 @@ checks on Lua 5.3 and 5.4. Passing fixtures is separate from client gameplay.
 The manual release workflow prepares a **draft** ZIP release with checksums.
 It does not publish automatically on a source push.
 
-After pushing the repository, open **Actions → Draft release → Run workflow**,
+After pushing the repository, open **Actions â†’ Draft release â†’ Run workflow**,
 enter a version such as `v1.0.0`, and run it from `main`. Both Lua versions must
 pass before the workflow creates the draft. Review its notes and attachments
 under **Releases** before publishing. This Lua utility needs no DLL or SO.
