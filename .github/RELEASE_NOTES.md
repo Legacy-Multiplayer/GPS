@@ -1,10 +1,9 @@
-GPS provides pure Lua road routing for Legacy Multiplayer.
+The include is now named **GPS.lua**.
 
-- Load one CRC32-checked `routes.node` road pack.
-- Find nearest roads and routes, or spread route searches across ticks.
-- Try separate player-autopilot and NPC taxi examples, with map-click destinations,
-  natural taxi boarding, obstacle stops and cleanup.
+```lua
+local GPS = require("GPS")
+```
 
-Download the ZIP and follow its README. The driving examples require the listed
-Legacy addons and server collision data; they are separate from the GPS utility.
-Automated checks do not replace multiplayer gameplay testing.
+Update existing lowercase imports when upgrading. Examples, documentation and
+release packaging use the exact filename case, including on Linux. Routing
+behavior and the road data are unchanged.

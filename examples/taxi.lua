@@ -1,6 +1,6 @@
 -- Example taxi service. GPS supplies routes; this script owns the taxi,
 -- driver, pickup/boarding lifecycle and calls to Legacy's driveNPC function.
-local GPS = require("gps")
+local GPS = require("GPS")
 local Driving = require("examples.driving")
 local WorldQuery = require("examples.world_query")
 local Taxi = {}

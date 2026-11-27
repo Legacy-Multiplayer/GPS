@@ -1,6 +1,6 @@
 -- Example: use GPS routes to control the caller's existing vehicle.
 -- The caller remains its human driver; this example never creates an NPC.
-local GPS = require("gps")
+local GPS = require("GPS")
 local Driving = require("examples.driving")
 local Autopilot = {}
 

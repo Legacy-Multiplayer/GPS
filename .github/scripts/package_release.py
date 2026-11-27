@@ -18,7 +18,7 @@ def main():
     output = root / "dist"
     output.mkdir(exist_ok=True)
     archive = output / f"GPS-{args.tag}.zip"
-    sources = [root / name for name in ("gps.lua", "README.md", "LICENSE")]
+    sources = [root / name for name in ("GPS.lua", "README.md", "LICENSE")]
     for folder in ("examples", "resources", "docs/images"):
         sources.extend(
             path for path in (root / folder).rglob("*")

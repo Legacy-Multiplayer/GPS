@@ -3,8 +3,11 @@
 Turn a start position and a destination into a road route. GPS reads one
 prepared `routes.node` file and returns waypoints for your scripts to use.
 
-The utility is **`gps.lua`**. Autopilot, taxi behavior, map markers and server
+The utility is **`GPS.lua`**. Autopilot, taxi behavior, map markers and server
 commands are separate examples; requiring GPS does not activate them.
+
+When upgrading, change lowercase imports to `require("GPS")`. Filename case
+must match on Linux.
 
 ## Features
 
@@ -21,13 +24,13 @@ commands are separate examples; requiring GPS does not activate them.
 git clone https://github.com/Legacy-Multiplayer/GPS.git
 ```
 
-Copy `gps.lua` to your server's `includes` directory and
+Copy `GPS.lua` to your server's `includes` directory and
 `resources/routes.node` to its `resources` directory:
 
 ```text
 server/
     includes/
-        gps.lua
+        GPS.lua
     resources/
         routes.node
     main/
@@ -41,7 +44,7 @@ included and ready to load.
 ## Initialize
 
 ```lua
-local GPS = require("gps")
+local GPS = require("GPS")
 
 addEventHandler("onMainScriptInit", function()
     local success, problem = GPS.initialize()
@@ -146,7 +149,7 @@ behaviors belong to scripts consuming the route.
 
 To run the standalone Grove Street demonstration:
 
-1. Install `gps.lua` and `routes.node` as above.
+1. Install `GPS.lua` and `routes.node` as above.
 2. Copy `examples/main.lua` to `main/main.lua`.
 3. Copy the remaining `examples/*.lua` files to `main/examples/`.
 4. Load the essential Constants, Messaging, Player, Vehicle, World and NPC

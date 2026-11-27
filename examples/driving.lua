@@ -1,4 +1,4 @@
--- Shared driving helpers for the examples. None of this is part of gps.lua.
+-- Shared driving helpers for the examples. None of this is part of GPS.lua.
 local Driving = {}
 local WorldQuery = require("examples.world_query")
 

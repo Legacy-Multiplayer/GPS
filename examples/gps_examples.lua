@@ -1,5 +1,5 @@
--- Test-server wiring only. The reusable include is includes/gps.lua.
-local GPS = require("gps")
+-- Test-server wiring only. The reusable include is includes/GPS.lua.
+local GPS = require("GPS")
 local Driving = require("examples.driving")
 local Autopilot = require("examples.autopilot")
 local Taxi = require("examples.taxi")

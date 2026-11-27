@@ -11,7 +11,7 @@ createNPC = forbidden
 spawnVehicle = forbidden
 createPlayerMapIcon = forbidden
 
-local GPS = require("gps")
+local GPS = require("GPS")
 local fixtures = assert(arg[1], "Pass the generated fixture directory")
 local count = 0
 
