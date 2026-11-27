@@ -1,0 +1,35 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lua:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        lua: ['5.3', '5.4']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua
+        run: sudo apt-get update && sudo apt-get install -y lua${{ matrix.lua }}
+      - name: Validate Lua syntax
+        run: |
+          while IFS= read -r -d '' file; do
+            luac${{ matrix.lua }} -p "$file"
+          done < <(find . -type f -name '*.lua' -print0)
+      - name: Check routing
+        run: python3 tests/check_gps.py --lua lua${{ matrix.lua }}
+      - name: Check example lifecycles
+        run: lua${{ matrix.lua }} tests/check-gps-examples.lua
+      - name: Check shared geometry queries
+        run: lua${{ matrix.lua }} tests/check-world-query.lua
+      - name: Check release packaging
+        run: python3 .github/scripts/package_release.py --tag v0.0.0-check
