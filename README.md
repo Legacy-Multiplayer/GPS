@@ -21,7 +21,7 @@ must match on Linux.
 ## Lua Integration and LMP
 
 ```text
-lmp install Legacy-Multiplayer/GPS:<version>
+lmp install Legacy-Multiplayer/GPS:v1.0.3
 ```
 
 LMP places `GPS.lua` in `includes/` and the road data in `resources/`.
@@ -234,7 +234,7 @@ checks on Lua 5.3 and 5.4. Passing fixtures is separate from client gameplay.
 The manual release workflow prepares a **draft** ZIP release with checksums.
 It does not publish automatically on a source push.
 
-After pushing the repository, open **Actions â†’ Draft release â†’ Run workflow**,
+After pushing the repository, open **Actions > Draft release > Run workflow**,
 enter a version such as `v1.0.0`, and run it from `main`. Both Lua versions must
 pass before the workflow creates the draft. Review its notes and attachments
 under **Releases** before publishing. This Lua utility needs no DLL or SO.

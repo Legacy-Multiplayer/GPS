@@ -1,4 +1,9 @@
-The utility files now live in `includes/` in the repository and release ZIP.
+# GPS v1.0.3
 
-Copy that folder into your server. The capitalized `require` names stay unchanged.
-Examples, documentation, packaging and Linux checks use the new layout.
+- Add parameter and return hints to GPS.lua.
+- Include the road data and optional autopilot/taxi examples.
+- Add checksummed LMP package metadata.
+
+```text
+lmp install Legacy-Multiplayer/GPS:v1.0.3
+```
