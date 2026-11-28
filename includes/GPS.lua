@@ -1,6 +1,46 @@
 -- GPS road routing utility. This file never creates timers, entities or UI.
 -- Load a prepared routes.node once, then request waypoint routes from scripts.
+---@class GPS.Position
+---@field x number
+---@field y number
+---@field z number
+
+---@class GPS.Point: GPS.Position
+---@field id integer
+
+---@class GPS.RoadOptions
+---@field maxDistance? number
+---@field minDistance? number
+---@field maxHeightDifference? number
+---@field ignoreHeight? boolean
+---@field limit? integer
+---@field predicate? fun(point: GPS.Point): boolean
+
+---@class GPS.RouteOptions
+---@field maxExpanded? integer
+---@field maxSnapDistance? number
+---@field maxHeightDifference? number
+---@field startPredicate? fun(point: GPS.Point): boolean
+---@field ignoreDestinationHeight? boolean
+
+---@class GPS.Route
+---@field points GPS.Point[]
+---@field distance number
+---@field start GPS.Point
+---@field destination GPS.Point
+
+---@class GPS.Info
+---@field path string
+---@field version integer
+---@field nodeCount integer
+---@field edgeCount integer
+---@field checksum integer
+
 local GPS = {}
+---@class GPS.Search
+---@field state 'pending'|'ready'|'failed'|'cancelled'
+---@field route? GPS.Route
+---@field error? string
 local Search = {}
 Search.__index = Search
 
@@ -154,6 +194,8 @@ local function decode(data, path)
     return result
 end
 
+---@param path? string
+---@return boolean success, string? problem
 function GPS.initialize(path)
     path = path or DEFAULT_PATH
 
@@ -189,10 +231,12 @@ function GPS.initialize(path)
     return true
 end
 
+---@return boolean
 function GPS.isInitialized()
     return graph ~= nil
 end
 
+---@return GPS.Info?
 function GPS.getInfo()
     if not graph then
         return nil
@@ -262,6 +306,9 @@ local function nearby(position, options)
     return matches
 end
 
+---@param position GPS.Position
+---@param options? GPS.RoadOptions
+---@return GPS.Point[]? points, string? problem
 function GPS.getNearbyRoads(position, options)
     options = options or {}
     local matches, problem = nearby(position, options)
@@ -285,6 +332,9 @@ function GPS.getNearbyRoads(position, options)
     return points
 end
 
+---@param position GPS.Position
+---@param options? GPS.RoadOptions
+---@return GPS.Point? point, number|string? distanceOrProblem
 function GPS.nearestRoad(position, options)
     local matches, problem = nearby(position, options or {})
 
@@ -347,6 +397,8 @@ function Search:cancel()
     end
 end
 
+---@param budget? integer
+---@return 'pending'|'ready'|'failed'|'cancelled' state, GPS.Route? route, string? problem
 function Search:step(budget)
     budget = budget or 128
 
@@ -424,6 +476,10 @@ function Search:step(budget)
     return self.state, self.route, self.error
 end
 
+---@param startPosition GPS.Position
+---@param destinationPosition GPS.Position
+---@param options? GPS.RouteOptions
+---@return GPS.Search? search, string? problem
 function GPS.beginRoute(startPosition, destinationPosition, options)
     options = options or {}
 
@@ -480,6 +536,10 @@ function GPS.beginRoute(startPosition, destinationPosition, options)
     return search
 end
 
+---@param startPosition GPS.Position
+---@param destinationPosition GPS.Position
+---@param options? GPS.RouteOptions
+---@return GPS.Route? route, string? problem
 function GPS.findRoute(startPosition, destinationPosition, options)
     local search, problem = GPS.beginRoute(startPosition, destinationPosition, options)
 

@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import re
 import zipfile
@@ -36,6 +37,20 @@ def main():
 
     checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
     (output / "SHA256SUMS").write_text(f"{checksum}  {archive.name}\n", encoding="utf-8")
+    config = json.loads((root / 'lmp-package.json').read_text(encoding='utf-8'))
+    files = []
+    for source in sorted(sources):
+        name = source.relative_to(root).as_posix()
+        if name.startswith(('includes/', 'resources/', 'assets/')):
+            files.append({'from': name, 'to': name})
+        elif name.startswith('examples/'):
+            files.append({'from': name, 'to': 'examples/GPS/' + name[len('examples/'):], 'kind': 'example'})
+    config.update(version=args.tag[1:], artifacts=[{
+        'platform': 'universal', 'format': 'zip', 'sha256': checksum,
+        'url': f"https://github.com/{config['repository']}/releases/download/{args.tag}/{archive.name}",
+        'files': files,
+    }])
+    (output / 'lmp.json').write_text(json.dumps(config, indent=2) + '\n', encoding='utf-8')
     print(f"Prepared {archive.name} ({archive.stat().st_size:,} bytes)")
 
 

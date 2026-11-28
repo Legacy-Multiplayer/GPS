@@ -18,6 +18,17 @@ must match on Linux.
 - Repeated initialization reuses the loaded graph.
 - Optional player-autopilot and NPC-taxi examples.
 
+## Lua Integration and LMP
+
+```text
+lmp install Legacy-Multiplayer/GPS:<version>
+```
+
+LMP places `GPS.lua` in `includes/` and the road data in `resources/`.
+Use `--examples` to also install the autopilot and taxi examples. The include
+contains parameter and return annotations for Lua Integration; no separate
+definition file is needed. Functions and runtime behavior are unchanged.
+
 ## Installation
 
 ```bash
